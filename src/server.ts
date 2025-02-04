@@ -21,7 +21,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(appointmentRoutes);
 app.use(homeRoutes);
 
-app.listen(PORT, (erro) => {
+app.listen(PORT, (erro: any) => {
   console.clear();
 
   if (erro) {
