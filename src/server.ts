@@ -1,11 +1,9 @@
-const express = require("express");
+import express from "express";
+import { appointmentsRouter, homeRouter, usersRouter } from "./routes";
+import cors from "cors";
+import bodyParser from "body-parser";
+
 const app = express();
-
-const appointmentRoutes = require("./routes/appointments");
-const homeRoutes = require("./routes/home");
-
-const cors = require("cors");
-const bodyParser = require("body-parser");
 
 const PORT = 3000;
 
@@ -14,12 +12,11 @@ const corsOptions = {
   optionsSuccessStatus: 200,
 };
 
-// app.use(cors(corsOptions));
-// app.use(bodyParser.json());
-// app.use(bodyParser.urlencoded({ extended: false }));
+app.use(cors(corsOptions));
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: false }));
 
-// app.use(appointmentRoutes);
-// app.use(homeRoutes);
+app.use([appointmentsRouter, homeRouter, usersRouter]);
 
 app.listen(PORT, (erro: any) => {
   console.clear();
